@@ -1,7 +1,13 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
-export default function Logo({ className }: { className?: string }) {
+export default function Logo({
+  className,
+  spanCls,
+}: {
+  className?: string;
+  spanCls?: string;
+}) {
   return (
     <Link href="/">
       <h2
@@ -11,7 +17,12 @@ export default function Logo({ className }: { className?: string }) {
         )}
       >
         SHOPCAR
-        <span className="text-shop_light_green group-hover:text-shop_dark_green hoverEffect">
+        <span
+          className={cn(
+            "text-shop_light_green group-hover:text-shop_dark_green hoverEffect",
+            spanCls
+          )}
+        >
           T
         </span>
       </h2>
